@@ -11,6 +11,7 @@ De algemene regels in `~/.claude/CLAUDE.md` gelden volledig (geen Claude-attribu
 - `css/style.css`: algemene opmaak; kleuren als CSS-variabelen voor licht thema (:root) en donker thema ([data-thema="donker"])
 - `js/thema.js`: licht/donker-knop, in de <head> van elke pagina (keuze in localStorage)
 - `js/beweging.js`: typende tekst onder de naam en verschijnen-tijdens-scrollen (klasse .verschijn) op de startpagina; alles stil bij prefers-reduced-motion
+- `js/matrix.js`: geheime verrassing op de startpagina: klik op het FD-rondje (#matrix-knop) = 10 seconden Matrix-regen over het hele scherm; Esc of klik stopt eerder; stilstaand bij prefers-reduced-motion
 - `css/game.css`: extra opmaak voor de game-pagina
 - `js/game.js`: alle stappen en de game-logica (bewaart voortgang alleen in localStorage van de bezoeker)
 - `js/hulprobot.js`: hulprobot in de game, GEEN echte AI: vaste regels die code nakijken en vragen beantwoorden, alles in de browser (geen API-keys, geen server). Laden na game.js.
