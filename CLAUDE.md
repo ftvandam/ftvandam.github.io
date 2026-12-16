@@ -1,12 +1,16 @@
 # Project: ftvandam.github.io
 
-Persoonlijke visitekaart/portfolio, puur HTML + CSS (geen build-stap, geen frameworks), gehost via GitHub Pages vanaf `main` / root.
+Persoonlijke visitekaart/portfolio, HTML + CSS met een beetje losse JavaScript (geen build-stap, geen frameworks, geen externe libraries), gehost via GitHub Pages vanaf `main` / root.
 
 De algemene regels in `~/.claude/CLAUDE.md` gelden volledig (geen Claude-attributie, privacy, push alleen na akkoord, gebruiker merget zelf).
 
 ## Structuur
-- `index.html`: startpagina
-- `css/style.css`: alle opmaak
+- `index.html`: startpagina (met opinieartikel over programmeren)
+- `game.html`: programmeer-game, leer in 10 stappen een eigen springgame maken
+- `css/style.css`: algemene opmaak (kleuren als CSS-variabelen bovenaan)
+- `css/game.css`: extra opmaak voor de game-pagina
+- `js/game.js`: alle stappen en de game-logica (bewaart voortgang alleen in localStorage van de bezoeker)
+- `js/hulprobot.js`: hulprobot in de game, GEEN echte AI: vaste regels die code nakijken en vragen beantwoorden, alles in de browser (geen API-keys, geen server). Laden na game.js.
 - later eventueel `images/` (EXIF/GPS eerst verwijderen)
 
 ## Afspraken

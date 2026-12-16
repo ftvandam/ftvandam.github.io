@@ -25,13 +25,20 @@ body {
   background-color: var(--achtergrond);
 }
 
-/* Inhoud gecentreerd met een maximale breedte, zodat regels leesbaar blijven */
+/* De site gebruikt de hele breedte van het scherm.
+   clamp(min, voorkeur, max): de ruimte aan de zijkant groeit mee met het scherm.
+   Alleen op heel brede schermen (breder dan 90rem) stopt het, zodat het niet uitrekt. */
 header,
 main,
 footer {
-  max-width: 42rem;
+  max-width: 90rem;
   margin: 0 auto;
-  padding: 1.5rem;
+  padding: 1.5rem clamp(1rem, 4vw, 4rem);
+}
+
+/* Lopende tekst niet té breed, anders lees je lastig van regel naar regel */
+.intro {
+  max-width: 60ch;
 }
 
 header {
@@ -156,6 +163,91 @@ main > * + * {
 
 .artikel li {
   margin-bottom: 0.4rem;
+}
+
+/* ---------- Indeling op brede schermen ---------- */
+
+/* Vanaf een breed scherm: links een smalle kolom, rechts het artikel */
+@media (min-width: 900px) {
+  .startpagina main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "over    artikel"
+      "site    artikel";
+    gap: 1.5rem 2rem;
+    align-items: start;
+  }
+
+  .startpagina main > * + * {
+    margin-top: 0;
+  }
+
+  .over-mij {
+    grid-area: over;
+  }
+
+  .over-site {
+    grid-area: site;
+  }
+
+  .artikel {
+    grid-area: artikel;
+  }
+
+  .artikel {
+    padding: 2rem 2.5rem;
+  }
+
+  .artikel h2 {
+    font-size: 2.4rem;
+  }
+
+  /* Krantenkolommen: zoveel kolommen van minstens 20rem breed als er passen */
+  .artikel-tekst {
+    column-width: 20rem;
+    column-gap: 2.5rem;
+    column-rule: 1px solid var(--rand);
+  }
+
+  /* Een kopje nooit los onderaan een kolom, en citaten en lijstjes niet in tweeën */
+  .artikel-tekst h3 {
+    break-after: avoid;
+  }
+
+  .artikel-tekst h3:first-child {
+    margin-top: 0;
+  }
+
+  .artikel-tekst blockquote,
+  .artikel-tekst li,
+  .artikel-tekst ul {
+    break-inside: avoid;
+  }
+}
+
+/* De knop onderaan het artikel naar de game */
+.artikel-actie {
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rand);
+}
+
+.knop-link {
+  display: inline-block;
+  padding: 0.7rem 1.2rem;
+  border-radius: 0.5rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--achtergrond);
+  background-color: var(--groen);
+}
+
+.knop-link:hover,
+.knop-link:focus {
+  color: var(--achtergrond);
+  background-color: var(--groen-licht);
 }
 
 a {
