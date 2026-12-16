@@ -1,6 +1,45 @@
 /* Opmaak voor de programmeer-game (game.html).
    De kleuren komen uit css/style.css (de variabelen zoals --groen). */
 
+/* ---------- Pagina en kaarten ---------- */
+
+.game-hero .binnen {
+  display: block;
+}
+
+.game-main {
+  padding-top: clamp(1.5rem, 4vw, 2.5rem);
+  padding-bottom: 1rem;
+}
+
+/* "Zo werkt het" en het stap-blok zijn witte (of donkere) kaarten */
+.hoe-werkt-het,
+.stap {
+  padding: clamp(1.1rem, 3vw, 2rem);
+  border: 1px solid var(--rand);
+  border-radius: 1rem;
+  background-color: var(--blok);
+  box-shadow: var(--schaduw);
+}
+
+.hoe-werkt-het {
+  margin-bottom: 1.5rem;
+  border-top: 4px solid var(--blauw);
+}
+
+.hoe-werkt-het h2,
+.stap h2 {
+  margin-top: 0;
+}
+
+.stap {
+  border-top: 4px solid var(--groen);
+}
+
+#stap-titel {
+  font-size: clamp(1.5rem, 3.5vw, 2rem);
+}
+
 /* ---------- Indeling ---------- */
 
 /* Smal scherm (telefoon): alles onder elkaar, in deze volgorde.
@@ -53,7 +92,7 @@
 @media (min-width: 1000px) and (min-height: 820px) {
   .werkplek {
     position: sticky;
-    top: 1rem;
+    top: 5rem;
   }
 }
 
@@ -100,8 +139,8 @@
   border-radius: 0.3rem;
   font-family: Consolas, "Courier New", monospace;
   font-size: 0.95em;
-  background-color: var(--achtergrond);
-  color: var(--groen-licht);
+  background-color: var(--code-inline-achtergrond);
+  color: var(--code-inline);
 }
 
 .stap-uitleg h3 {
@@ -136,8 +175,8 @@
   font-family: Consolas, "Courier New", monospace;
   font-size: 0.95rem;
   line-height: 1.5;
-  color: var(--tekst);
-  background-color: var(--achtergrond);
+  color: #e2e8f0;
+  background-color: #0f172a;
   resize: vertical;
   tab-size: 2;
 }
@@ -170,7 +209,7 @@
   border-radius: 0.5rem;
   font: inherit;
   font-weight: 700;
-  color: var(--achtergrond);
+  color: var(--op-accent);
   background-color: var(--groen);
   cursor: pointer;
 }
@@ -188,7 +227,7 @@
 
 .knop-tweede:hover,
 .knop-tweede:focus-visible {
-  color: var(--achtergrond);
+  color: var(--op-accent);
 }
 
 .knop:disabled {
@@ -221,10 +260,10 @@ kbd {
 
 .melding.fout {
   padding: 0.75rem 1rem;
-  border-left: 4px solid #f87171;
+  border-left: 4px solid var(--fout-rand);
   border-radius: 0.4rem;
-  color: #fecaca;
-  background-color: #2a1414;
+  color: var(--fout-tekst);
+  background-color: var(--fout-achtergrond);
 }
 
 /* ---------- Speelveld ---------- */
@@ -255,7 +294,7 @@ kbd {
   margin-top: 1.5rem;
   padding: 1rem 1.25rem;
   border-radius: 0.5rem;
-  background-color: #1f2d25;
+  background-color: var(--groen-zacht);
 }
 
 .opdracht h3 {
@@ -339,15 +378,15 @@ kbd {
   border-radius: 0.25rem;
   font-family: Consolas, "Courier New", monospace;
   font-size: 0.9em;
-  background-color: var(--achtergrond);
-  color: var(--groen-licht);
+  background-color: var(--code-inline-achtergrond);
+  color: var(--code-inline);
 }
 
 /* Jouw eigen berichten staan rechts, in groen */
 .robot-bericht.jij {
   align-self: flex-end;
   border-radius: 0.6rem 0.6rem 0.15rem 0.6rem;
-  color: var(--achtergrond);
+  color: var(--op-accent);
   background-color: var(--groen);
   font-weight: 600;
 }
@@ -376,7 +415,7 @@ kbd {
 
 .robot-knop:hover,
 .robot-knop:focus-visible {
-  color: var(--achtergrond);
+  color: var(--op-accent);
   background-color: var(--groen);
 }
 

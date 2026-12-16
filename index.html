@@ -3,119 +3,163 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Fedde van Dam</title>
-  <meta name="description" content="Persoonlijke website van Fedde van Dam">
+  <title>Fedde</title>
+  <meta name="description" content="Persoonlijke website van Fedde van Dam: programmeren, projecten en hockey.">
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/thema.js"></script>
+  <script src="js/beweging.js" defer></script>
 </head>
-<body class="startpagina">
-  <header>
-    <h1>Hoi, ik ben Fedde van Dam</h1>
-    <p class="intro">
-      Welkom op mijn website! Hier vertel ik wie ik ben en laat ik zien
-      waar ik allemaal mee bezig ben.
-    </p>
+<body>
+  <!-- Menubalk: blijft bovenaan staan als je scrolt -->
+  <header class="menubalk">
+    <nav class="binnen" aria-label="Hoofdmenu">
+      <a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="30" height="30">Fedde<span>.</span></a>
+      <ul class="menu">
+        <li><a href="#over-mij">Over mij</a></li>
+        <li><a href="#projecten">Projecten</a></li>
+        <li><a href="artikel.html">Artikel</a></li>
+        <li><a href="game.html">Game</a></li>
+      </ul>
+      <button type="button" id="thema-knop" class="thema-knop" aria-label="Thema wisselen">&#127769;</button>
+    </nav>
   </header>
 
   <main>
-    <section class="over-mij">
-      <h2>Over mij</h2>
-      <p>
-        Mijn grootste hobby is programmeren. Ik vind het leuk om dingen te bouwen
-        en uit te zoeken hoe ze werken. Deze website is daar een van!
-      </p>
-      <p>
-        Als ik niet achter de computer zit, vind je me vaak op het hockeyveld.
-      </p>
+    <!-- Bovenkant: wie ben ik? -->
+    <section class="hero" aria-labelledby="welkom">
+      <div class="binnen">
+        <div class="avatar-houder"><div class="avatar" aria-hidden="true">FD</div></div>
+        <div>
+          <p class="badge">Programmeur in de dop</p>
+          <h1 id="welkom">Hoi, ik ben <span class="naam">Fedde van Dam</span><span class="sterretje" aria-hidden="true">&#10024;</span></h1>
+          <p class="rol">
+            <span class="visueel-verborgen">Ik bouw websites, maak games en speel hockey.</span>
+            <span aria-hidden="true">Ik <span id="typ-tekst">bouw websites</span><span class="cursor">|</span></span>
+          </p>
+          <p class="intro">
+            Welkom op mijn website! Hier vertel ik wie ik ben en laat ik zien
+            waar ik allemaal mee bezig ben.
+          </p>
+          <ul class="labels" aria-label="Waar ik mee werk">
+            <li class="label oranje">HTML</li>
+            <li class="label blauw">CSS</li>
+            <li class="label geel">JavaScript</li>
+            <li class="label groen">Hockey</li>
+          </ul>
+          <div class="hero-knoppen">
+            <a class="knop-link" href="game.html">&#127918; Speel de programmeer-game</a>
+            <a class="knop-link tweede" href="artikel.html">Lees mijn artikel</a>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <article class="artikel">
-      <p class="rubriek">Opinie</p>
-      <h2>Waarom jij ook zou moeten gaan programmeren</h2>
-      <p class="ondertitel">
-        Je hebt geen wiskundeknobbel of dure computer nodig. Wel een beetje nieuwsgierigheid.
-      </p>
-      <p class="byline">Door Fedde van Dam</p>
-
-      <!-- De tekst van het artikel: op een breed scherm in krantenkolommen -->
-      <div class="artikel-tekst">
-      <p class="lead">
-        Bijna alles wat je op een dag gebruikt, is ooit door iemand geprogrammeerd:
-        de apps op je telefoon, de games die je speelt en ook deze website.
-        Toch denken veel mensen dat programmeren alleen iets is voor slimme nerds
-        achter drie beeldschermen. Dat klopt niet. Iedereen kan het leren, en het is
-        een stuk leuker dan je denkt.
-      </p>
-
-      <h3>Van gebruiker naar maker</h3>
-      <p>
-        Het mooiste aan programmeren vind ik dat je niet alleen dingen gebruikt,
-        maar ze zelf maakt. Je bedenkt iets, typt een paar regels code, en ineens
-        bestaat het echt. Deze website heb ik zelf gebouwd met HTML en CSS.
-        Elke keer dat ik iets verander en het meteen in mijn browser zie, geeft dat
-        een kick.
-      </p>
-
-      <h3>Fouten maken hoort erbij</h3>
-      <p>
-        Je code werkt bijna nooit in één keer. Dat is niet erg, dat is juist hoe
-        programmeren werkt. Je zoekt uit wat er misgaat, past iets aan en probeert
-        het opnieuw. Zo leer je puzzelen en volhouden, en dat heb je overal aan,
-        niet alleen achter de computer.
-      </p>
-
-      <blockquote class="citaat">
-        <p>
-          "Programmeren is net als hockey: niemand scoort bij de eerste training.
-          Je wordt beter door het gewoon vaak te doen."
+    <!-- Over mij -->
+    <section id="over-mij" class="onderdeel" aria-labelledby="kop-over-mij">
+      <div class="binnen">
+        <h2 id="kop-over-mij" class="onderdeel-kop verschijn">Over mij</h2>
+        <p class="onderdeel-intro verschijn">
+          Mijn grootste hobby is programmeren. Ik vind het leuk om dingen te bouwen
+          en uit te zoeken hoe ze werken. Deze website is daar een van!
         </p>
-      </blockquote>
-
-      <h3>Het is makkelijker om te beginnen dan je denkt</h3>
-      <p>
-        Je hoeft niets te kopen. Een gewone computer en een internetverbinding zijn
-        genoeg. Er zijn gratis websites die je stap voor stap op weg helpen:
-      </p>
-      <ul>
-        <li>
-          <a href="https://scratch.mit.edu">Scratch</a>: programmeren met blokjes
-          die je in elkaar schuift, ideaal om te beginnen.
-        </li>
-        <li>
-          <a href="https://code.org">Code.org</a>: korte, leuke lessen en spelletjes.
-        </li>
-        <li>
-          <a href="https://www.freecodecamp.org">freeCodeCamp</a>: leer je eigen
-          website bouwen met HTML en CSS, net zoals ik deze site heb gemaakt.
-        </li>
-      </ul>
-
-      <h3>Dus: waar wacht je nog op?</h3>
-      <p>
-        Begin klein. Maak een simpel spelletje, of een website over je hobby.
-        Het eerste resultaat hoeft niet perfect te zijn. Over een paar weken kijk
-        je terug en sta je ervan te kijken hoeveel je al hebt geleerd.
-        Wie weet staat jouw eigen website straks ook online.
-      </p>
+        <div class="raster">
+          <div class="feit verschijn" style="--vertraging: 0s">
+            <div class="feit-icoon" aria-hidden="true">&#128187;</div>
+            <h3>Programmeren</h3>
+            <p>Mijn grootste hobby. Ik maak websites en games met HTML, CSS en JavaScript.</p>
+          </div>
+          <div class="feit verschijn" style="--vertraging: 0.12s">
+            <div class="feit-icoon" aria-hidden="true">&#127953;</div>
+            <h3>Hockey</h3>
+            <p>Als ik niet achter de computer zit, vind je me vaak op het hockeyveld.</p>
+          </div>
+          <div class="feit verschijn" style="--vertraging: 0.24s">
+            <div class="feit-icoon" aria-hidden="true">&#127760;</div>
+            <h3>Deze website</h3>
+            <p>Bouw ik stap voor stap zelf op. Kom later nog eens terug voor meer!</p>
+          </div>
+        </div>
       </div>
+    </section>
 
-      <p class="artikel-actie">
-        Zin om meteen te beginnen? Ik heb een mini-game gemaakt waarin je stap voor stap
-        leert programmeren, ook als je het nog nooit hebt gedaan.
-      </p>
-      <a class="knop-link" href="game.html">Leer zelf een game maken &rarr;</a>
-    </article>
+    <!-- Projecten -->
+    <section id="projecten" class="onderdeel" aria-labelledby="kop-projecten">
+      <div class="binnen">
+        <h2 id="kop-projecten" class="onderdeel-kop verschijn">Projecten</h2>
+        <p class="onderdeel-intro verschijn">Dingen die ik heb gemaakt. Klik op een kaartje om het te bekijken.</p>
+        <div class="raster">
+          <article class="kaart verschijn" style="--vertraging: 0s">
+            <div class="kaart-plaat plaat-groen" aria-hidden="true"><span>&#127918;</span></div>
+            <div class="kaart-inhoud">
+              <h3>Maak je eigen game</h3>
+              <p>
+                Leer in 10 stappen programmeren en maak je eigen springgame,
+                met een hulprobot die meekijkt.
+              </p>
+              <div class="kaart-voet">
+                <ul class="labels">
+                  <li class="label geel">JavaScript</li>
+                  <li class="label oranje">Game</li>
+                </ul>
+                <a class="kaart-link" href="game.html">Spelen &rarr;</a>
+              </div>
+            </div>
+          </article>
 
-    <section class="over-site">
-      <h2>Over deze site</h2>
-      <p>
-        Deze website bouw ik stap voor stap op met HTML, CSS en JavaScript.
-        Kom later nog eens terug voor meer!
-      </p>
+          <article class="kaart verschijn" style="--vertraging: 0.12s">
+            <div class="kaart-plaat plaat-oranje" aria-hidden="true"><span>&#128240;</span></div>
+            <div class="kaart-inhoud">
+              <h3>Waarom jij ook zou moeten programmeren</h3>
+              <p>
+                Mijn opinieartikel: je hebt geen wiskundeknobbel of dure computer nodig.
+                Wel een beetje nieuwsgierigheid.
+              </p>
+              <div class="kaart-voet">
+                <ul class="labels">
+                  <li class="label oranje">Artikel</li>
+                </ul>
+                <a class="kaart-link" href="artikel.html">Lezen &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="kaart verschijn" style="--vertraging: 0.24s">
+            <div class="kaart-plaat plaat-blauw" aria-hidden="true"><span>&#127760;</span></div>
+            <div class="kaart-inhoud">
+              <h3>Deze website</h3>
+              <p>
+                Mijn persoonlijke website, zelf gebouwd met HTML, CSS en JavaScript.
+                De code staat openbaar op GitHub.
+              </p>
+              <div class="kaart-voet">
+                <ul class="labels">
+                  <li class="label oranje">HTML</li>
+                  <li class="label blauw">CSS</li>
+                </ul>
+                <a class="kaart-link" href="https://github.com/ftvandam/ftvandam.github.io">Bekijk code &rarr;</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer>
-    <a href="https://github.com/ftvandam">Bekijk mijn GitHub-profiel</a>
+  <footer class="voet">
+    <div class="binnen">
+      <p>Deze website is gemaakt door <strong>Fedde van Dam</strong></p>
+      <ul class="voet-links">
+        <li>
+          <a href="https://github.com/ftvandam">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            GitHub
+          </a>
+        </li>
+        <li><a href="#projecten">Projecten</a></li>
+      </ul>
+    </div>
   </footer>
 </body>
 </html>
