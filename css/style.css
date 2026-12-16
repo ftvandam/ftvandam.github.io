@@ -66,7 +66,8 @@ h2 {
   color: var(--tekst-zacht);
 }
 
-section {
+section,
+article {
   background-color: var(--blok);
   border: 1px solid var(--rand);
   border-left: 4px solid var(--groen);
@@ -75,8 +76,86 @@ section {
 }
 
 /* Ruimte tussen blokken die onder elkaar staan */
-section + section {
+main > * + * {
   margin-top: 1.5rem;
+}
+
+/* ---------- Krantenartikel ---------- */
+
+/* Het label boven de kop, zoals "Opinie" in een krant */
+.rubriek {
+  display: inline-block;
+  margin: 0 0 0.75rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 0.3rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--achtergrond);
+  background-color: var(--groen);
+}
+
+/* De kop van het artikel: groter en wit, zoals een krantenkop */
+.artikel h2 {
+  font-size: 1.9rem;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+  color: var(--tekst);
+}
+
+.ondertitel {
+  font-size: 1.15rem;
+  margin: 0 0 0.5rem;
+  color: var(--tekst-zacht);
+}
+
+/* "Door Fedde van Dam", met een lijntje eronder */
+.byline {
+  font-size: 0.9rem;
+  margin: 0 0 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--rand);
+  color: var(--tekst-zacht);
+}
+
+/* De eerste alinea iets groter, met een grote groene beginletter */
+.lead {
+  font-size: 1.1rem;
+}
+
+.lead::first-letter {
+  float: left;
+  font-size: 3.4rem;
+  line-height: 0.9;
+  font-weight: 700;
+  margin: 0.2rem 0.5rem 0 0;
+  color: var(--groen);
+}
+
+/* Tussenkopjes in het artikel */
+.artikel h3 {
+  font-size: 1.15rem;
+  margin: 1.75rem 0 0.25rem;
+  color: var(--groen);
+}
+
+/* Het grote citaat midden in het artikel */
+.citaat {
+  margin: 2rem 0;
+  padding: 0.5rem 0 0.5rem 1.25rem;
+  border-left: 4px solid var(--groen);
+  font-size: 1.3rem;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.citaat p {
+  margin: 0;
+}
+
+.artikel li {
+  margin-bottom: 0.4rem;
 }
 
 a {
@@ -100,5 +179,13 @@ footer {
 
   h1 {
     font-size: 1.75rem;
+  }
+
+  .artikel h2 {
+    font-size: 1.5rem;
+  }
+
+  .citaat {
+    font-size: 1.15rem;
   }
 }
