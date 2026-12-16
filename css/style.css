@@ -1,0 +1,72 @@
+/* Basisinstellingen */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+  color: #1f2933;
+  background-color: #f7f8fa;
+}
+
+/* Inhoud gecentreerd met een maximale breedte, zodat regels leesbaar blijven */
+header,
+main,
+footer {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+header {
+  padding-top: 4rem;
+}
+
+h1 {
+  font-size: 2.25rem;
+  line-height: 1.2;
+  margin: 0 0 1rem;
+}
+
+h2 {
+  font-size: 1.4rem;
+  margin-top: 0;
+}
+
+.intro {
+  font-size: 1.15rem;
+  color: #52606d;
+}
+
+section {
+  background-color: #ffffff;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+a {
+  color: #1d4ed8;
+}
+
+a:hover,
+a:focus {
+  color: #1e3a8a;
+}
+
+footer {
+  padding-bottom: 3rem;
+}
+
+/* Kleinere schermen (mobiel) */
+@media (max-width: 600px) {
+  header {
+    padding-top: 2.5rem;
+  }
+
+  h1 {
+    font-size: 1.75rem;
+  }
+}

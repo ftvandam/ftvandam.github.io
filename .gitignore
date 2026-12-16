@@ -1,0 +1,16 @@
+# Geheimen en sleutels: nooit online zetten
+.env
+.env.*
+*.key
+*.pem
+
+# Persoonlijke editor- en Claude-instellingen
+.vscode/
+.claude/settings.local.json
+
+# Windows-systeembestanden
+Thumbs.db
+desktop.ini
+
+# Voor als we later tools gebruiken
+node_modules/
