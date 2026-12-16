@@ -579,7 +579,7 @@ a:focus {
 /* ---------- 6. Artikelpagina ---------- */
 
 .artikel-pagina {
-  max-width: 46rem;
+  max-width: 72rem;
   margin: 0 auto;
   padding: clamp(2rem, 6vw, 4rem) clamp(1rem, 4vw, 2.5rem);
 }
@@ -678,6 +678,34 @@ a:focus {
 
 .artikel li {
   margin-bottom: 0.4rem;
+}
+
+/* Op een breed scherm: de tekst in twee kolommen, zoals in een krant */
+@media (min-width: 1000px) {
+  .artikel h1 {
+    font-size: 3rem;
+  }
+
+  .artikel-tekst {
+    columns: 2;
+    column-gap: 3rem;
+    column-rule: 1px solid var(--rand);
+  }
+
+  .artikel-tekst > :first-child {
+    margin-top: 0;
+  }
+
+  /* Een kop blijft bij de tekst eronder, een citaat of lijstje wordt niet doorgeknipt */
+  .artikel h2 {
+    break-after: avoid;
+  }
+
+  .citaat,
+  .artikel-tekst ul,
+  .artikel-tekst li {
+    break-inside: avoid;
+  }
 }
 
 /* Het blok onderaan het artikel dat naar de game verwijst */
