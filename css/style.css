@@ -1,20 +1,97 @@
-/* Kleuren op één plek, zodat je ze makkelijk kunt aanpassen.
-   Zo'n "variabele" gebruik je verderop met var(--naam). */
-:root {
-  --achtergrond: #0f1512;   /* bijna zwart, met een vleugje groen */
-  --blok: #18211c;          /* iets lichter, voor de blokken */
-  --rand: #26342c;          /* subtiele rand om de blokken */
-  --tekst: #e3ebe6;         /* lichte tekst */
-  --tekst-zacht: #a3b5aa;   /* grijsgroene tekst, voor minder belangrijke tekst */
-  --groen: #4ade80;         /* hoofdkleur: hockeyveld-groen */
-  --groen-licht: #86efac;   /* lichtere groen, als je over een link beweegt */
+/* ============================================================
+   Opmaak voor de hele site (startpagina, artikel en game)
 
-  color-scheme: dark;       /* vertelt de browser dat de site donker is */
+   Inhoud van dit bestand:
+   1. Kleuren voor het lichte en het donkere thema
+   2. Basis (lettertype, links, knoppen)
+   3. Menubalk
+   4. Bovenkant (hero)
+   5. Onderdelen en kaartjes
+   6. Artikelpagina
+   7. Balk onderaan (footer)
+   8. Bewegende stukjes
+   9. Telefoon
+   ============================================================ */
+
+/* ---------- 1. Kleuren ----------
+   Alle kleuren staan hier als variabelen (--naam).
+   Het lichte thema is de standaard. Kiest de bezoeker het donkere thema,
+   dan zet js/thema.js data-thema="donker" op de pagina en gelden de
+   kleuren daaronder. */
+
+:root {
+  --achtergrond: #f5f7fb;
+  --blok: #ffffff;
+  --rand: #e2e8f0;
+  --tekst: #1e293b;
+  --tekst-zacht: #5b6b80;
+  --kop: #0b1324;
+
+  --groen: #15803d;           /* hoofdkleur: hockeyveld */
+  --groen-licht: #166534;     /* als je over een groene knop beweegt */
+  --groen-zacht: #e8f7ee;     /* lichte achtergrond met een groene tint */
+  --blauw: #2563eb;
+  --blauw-zacht: #e8efff;
+  --oranje: #c2410c;
+  --oranje-zacht: #fff1e7;
+  --geel: #a16207;
+  --geel-zacht: #fef8e1;
+
+  --op-accent: #ffffff;       /* tekst op een gekleurde knop */
+  --voet: #0f1b33;            /* donkerblauwe balk onderaan */
+  --schaduw: 0 1px 2px rgba(15, 23, 42, 0.05), 0 6px 20px rgba(15, 23, 42, 0.07);
+  --schaduw-hoog: 0 2px 4px rgba(15, 23, 42, 0.06), 0 14px 34px rgba(15, 23, 42, 0.12);
+
+  --fout-rand: #dc2626;
+  --fout-tekst: #7f1d1d;
+  --fout-achtergrond: #fef2f2;
+  --code-inline: #0f5132;
+  --code-inline-achtergrond: #eef2f6;
+
+  color-scheme: light;
 }
 
-/* Basisinstellingen */
+[data-thema="donker"] {
+  --achtergrond: #0b1220;
+  --blok: #131c2e;
+  --rand: #25324a;
+  --tekst: #e2e8f0;
+  --tekst-zacht: #9aa8bd;
+  --kop: #f8fafc;
+
+  --groen: #4ade80;
+  --groen-licht: #86efac;
+  --groen-zacht: #12291f;
+  --blauw: #60a5fa;
+  --blauw-zacht: #13233f;
+  --oranje: #fb923c;
+  --oranje-zacht: #2d1a0d;
+  --geel: #facc15;
+  --geel-zacht: #2a2410;
+
+  --op-accent: #0b1220;
+  --voet: #060b16;
+  --schaduw: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 20px rgba(0, 0, 0, 0.25);
+  --schaduw-hoog: 0 2px 4px rgba(0, 0, 0, 0.35), 0 14px 34px rgba(0, 0, 0, 0.4);
+
+  --fout-rand: #f87171;
+  --fout-tekst: #fecaca;
+  --fout-achtergrond: #2a1414;
+  --code-inline: #86efac;
+  --code-inline-achtergrond: #0b1220;
+
+  color-scheme: dark;
+}
+
+/* ---------- 2. Basis ---------- */
+
 * {
   box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem; /* zodat de menubalk niet over een kopje valt */
 }
 
 body {
@@ -23,131 +100,576 @@ body {
   line-height: 1.6;
   color: var(--tekst);
   background-color: var(--achtergrond);
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-/* Inhoud gecentreerd met een maximale breedte, zodat regels leesbaar blijven */
-header,
-main,
-footer {
-  max-width: 42rem;
-  margin: 0 auto;
-  padding: 1.5rem;
-}
-
-header {
-  padding-top: 4rem;
-}
-
-h1 {
-  font-size: 2.25rem;
+h1,
+h2,
+h3 {
+  color: var(--kop);
   line-height: 1.2;
-  margin: 0 0 1rem;
 }
 
-/* Groen streepje onder de grote kop */
-h1::after {
-  content: "";
-  display: block;
-  width: 3rem;
-  height: 0.3rem;
-  margin-top: 0.75rem;
-  border-radius: 1rem;
-  background-color: var(--groen);
+a {
+  color: var(--blauw);
 }
 
-h2 {
-  font-size: 1.4rem;
-  margin-top: 0;
+a:hover,
+a:focus {
   color: var(--groen);
 }
 
-.intro {
-  font-size: 1.15rem;
+/* De inhoud krijgt een maximale breedte en staat in het midden.
+   clamp(min, voorkeur, max): de ruimte aan de zijkant groeit mee met het scherm. */
+.binnen {
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 4vw, 2.5rem);
+}
+
+.klein {
+  font-size: 0.9rem;
   color: var(--tekst-zacht);
 }
 
-section,
-article {
-  background-color: var(--blok);
-  border: 1px solid var(--rand);
-  border-left: 4px solid var(--groen);
-  border-radius: 0.75rem;
-  padding: 1.5rem;
+/* Knoppen */
+.knop-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.7rem 1.2rem;
+  border: 2px solid var(--groen);
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--op-accent);
+  background-color: var(--groen);
+  transition: transform 0.15s ease, background-color 0.15s ease;
 }
 
-/* Ruimte tussen blokken die onder elkaar staan */
-main > * + * {
+.knop-link:hover,
+.knop-link:focus {
+  color: var(--op-accent);
+  background-color: var(--groen-licht);
+  border-color: var(--groen-licht);
+  transform: translateY(-2px);
+}
+
+.knop-link.tweede {
+  color: var(--blauw);
+  background-color: transparent;
+  border-color: var(--blauw);
+}
+
+.knop-link.tweede:hover,
+.knop-link.tweede:focus {
+  color: var(--op-accent);
+  background-color: var(--blauw);
+}
+
+/* Gekleurde labeltjes, zoals "HTML" en "Hockey" */
+.labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.label {
+  display: inline-block;
+  padding: 0.2rem 0.75rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.label.groen  { color: var(--groen);  background-color: var(--groen-zacht); }
+.label.blauw  { color: var(--blauw);  background-color: var(--blauw-zacht); }
+.label.oranje { color: var(--oranje); background-color: var(--oranje-zacht); }
+.label.geel   { color: var(--geel);   background-color: var(--geel-zacht); }
+
+/* ---------- 3. Menubalk ---------- */
+
+.menubalk {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--rand);
+  background-color: var(--blok); /* voor oudere browsers */
+  background-color: color-mix(in srgb, var(--blok) 88%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+.menubalk .binnen {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 3.75rem;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  font-size: 1.15rem;
+  font-weight: 800;
+  text-decoration: none;
+  color: var(--kop);
+}
+
+/* Het logo draait even rond als je eroverheen beweegt */
+.logo img {
+  margin-right: 0.5rem;
+  transition: transform 0.4s ease;
+}
+
+.logo:hover img,
+.logo:focus img {
+  transform: rotate(-12deg) scale(1.1);
+}
+
+.logo span {
+  color: var(--groen);
+}
+
+.menu {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0 0 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.menu a {
+  display: block;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--tekst);
+}
+
+.menu a:hover,
+.menu a:focus,
+.menu a[aria-current="page"] {
+  color: var(--groen);
+  background-color: var(--groen-zacht);
+}
+
+.thema-knop {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--rand);
+  border-radius: 50%;
+  font-size: 1.1rem;
+  background-color: var(--blok);
+  cursor: pointer;
+}
+
+.thema-knop:hover,
+.thema-knop:focus-visible {
+  border-color: var(--groen);
+}
+
+/* ---------- 4. Bovenkant (hero) ---------- */
+
+.hero {
+  padding: clamp(2.5rem, 7vw, 5rem) 0 clamp(2rem, 5vw, 3.5rem);
+  border-bottom: 1px solid var(--rand);
+}
+
+.hero .binnen {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: clamp(1.5rem, 5vw, 4rem);
+  align-items: center;
+}
+
+/* Rondje met je initialen, in plaats van een foto */
+.avatar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(8rem, 18vw, 11rem);
+  aspect-ratio: 1;
+  border: 5px solid var(--blok);
+  border-radius: 50%;
+  font-size: clamp(2.5rem, 6vw, 3.5rem);
+  font-weight: 800;
+  color: #ffffff;
+  background: linear-gradient(135deg, #16a34a, #2563eb);
+  box-shadow: var(--schaduw-hoog);
+}
+
+/* Het groene "online"-bolletje */
+.avatar::after {
+  content: "";
+  position: absolute;
+  right: 8%;
+  bottom: 8%;
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 3px solid var(--blok);
+  border-radius: 50%;
+  background-color: #22c55e;
+}
+
+.badge {
+  position: relative;
+  overflow: hidden;
+  display: inline-block;
+  margin: 0 0 0.75rem;
+  padding: 0.2rem 0.8rem;
+  border: 1px solid var(--oranje);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--oranje);
+  background-color: var(--oranje-zacht);
+}
+
+/* Een lichtstreep die af en toe over het labeltje trekt */
+.badge::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.75), transparent);
+  animation: glimmen 3.5s ease-in-out infinite;
+}
+
+@keyframes glimmen {
+  0% {
+    left: -60%;
+  }
+  55%,
+  100% {
+    left: 130%;
+  }
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(2.2rem, 6vw, 3.6rem);
+  letter-spacing: -0.02em;
+}
+
+/* Je naam met een glinsterend kleurverloop.
+   Het verloop is twee keer zo breed als de tekst (background-size: 200%)
+   en schuift steeds een stukje op. Zo lijken de kleuren te bewegen. */
+.hero h1 .naam {
+  position: relative;
+  background: linear-gradient(90deg, var(--groen), var(--blauw), var(--oranje), var(--groen));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: glinster 6s linear infinite;
+}
+
+@keyframes glinster {
+  to {
+    background-position: 200% center;
+  }
+}
+
+/* Een twinkelend sterretje rechtsboven je naam */
+.sterretje {
+  display: inline-block;
+  margin-left: 0.1em;
+  font-size: 0.45em;
+  vertical-align: super;
+  animation: twinkel 2s ease-in-out infinite;
+}
+
+@keyframes twinkel {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.7) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15) rotate(20deg);
+  }
+}
+
+/* De typende tekst onder je naam, met een knipperend streepje */
+.cursor {
+  display: inline-block;
+  margin-left: 0.1em;
+  font-weight: 400;
+  color: var(--oranje);
+  animation: knipper 1s steps(1) infinite;
+}
+
+@keyframes knipper {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Wel voorleesbaar voor schermlezers, maar niet zichtbaar */
+.visueel-verborgen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.rol {
+  margin: 0.4rem 0 0;
+  font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+  font-weight: 700;
+  color: var(--blauw);
+}
+
+.intro {
+  max-width: 60ch;
+  margin: 1rem 0 1.25rem;
+  font-size: 1.1rem;
+  color: var(--tekst-zacht);
+}
+
+.hero-knoppen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
   margin-top: 1.5rem;
 }
 
-/* ---------- Krantenartikel ---------- */
+/* ---------- 5. Onderdelen en kaartjes ---------- */
+
+.onderdeel {
+  padding: clamp(2.5rem, 6vw, 4.5rem) 0;
+}
+
+.onderdeel + .onderdeel {
+  padding-top: 0;
+}
+
+/* Gecentreerde kopjes met een gekleurd streepje eronder */
+.onderdeel-kop {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.7rem, 4vw, 2.3rem);
+  text-align: center;
+}
+
+.onderdeel-kop::after {
+  content: "";
+  display: block;
+  width: 3.5rem;
+  height: 0.3rem;
+  margin: 0.6rem auto 0;
+  border-radius: 1rem;
+  background: linear-gradient(90deg, var(--groen), var(--blauw));
+}
+
+.onderdeel-intro {
+  max-width: 55ch;
+  margin: 0 auto 2rem;
+  text-align: center;
+  color: var(--tekst-zacht);
+}
+
+/* Een raster dat zelf bepaalt hoeveel kaartjes er naast elkaar passen */
+.raster {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1.5rem;
+}
+
+.kaart {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--rand);
+  border-radius: 1rem;
+  background-color: var(--blok);
+  box-shadow: var(--schaduw);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kaart:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--schaduw-hoog);
+}
+
+.kaart-inhoud {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.25rem 1.4rem 1.4rem;
+}
+
+.kaart h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.2rem;
+}
+
+.kaart p {
+  margin: 0 0 1rem;
+  color: var(--tekst-zacht);
+}
+
+/* Onderkant van een kaartje: labels links, link rechts */
+.kaart-voet {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: auto;
+}
+
+.kaart-link {
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* Gekleurd plaatje bovenaan een projectkaartje */
+.kaart-plaat {
+  display: grid;
+  place-items: center;
+  height: 9rem;
+  font-size: 3.5rem;
+}
+
+.plaat-groen  { background: linear-gradient(135deg, #16a34a, #0d9488); }
+.plaat-oranje { background: linear-gradient(135deg, #f97316, #e11d48); }
+.plaat-blauw  { background: linear-gradient(135deg, #2563eb, #7c3aed); }
+
+/* Kleine feitjes-kaartjes bij "Over mij" */
+.feit {
+  padding: 1.25rem 1.4rem;
+  border: 1px solid var(--rand);
+  border-top: 4px solid var(--groen);
+  border-radius: 1rem;
+  background-color: var(--blok);
+  box-shadow: var(--schaduw);
+}
+
+.feit:nth-child(2) { border-top-color: var(--blauw); }
+.feit:nth-child(3) { border-top-color: var(--oranje); }
+
+.feit-icoon {
+  font-size: 1.8rem;
+}
+
+.feit h3 {
+  margin: 0.4rem 0 0.25rem;
+  font-size: 1.1rem;
+}
+
+.feit p {
+  margin: 0;
+  color: var(--tekst-zacht);
+}
+
+/* ---------- 6. Artikelpagina ---------- */
+
+.artikel-pagina {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: clamp(2rem, 6vw, 4rem) clamp(1rem, 4vw, 2.5rem);
+}
+
+.terug {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.artikel {
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+  border: 1px solid var(--rand);
+  border-radius: 1rem;
+  background-color: var(--blok);
+  box-shadow: var(--schaduw);
+}
 
 /* Het label boven de kop, zoals "Opinie" in een krant */
 .rubriek {
   display: inline-block;
   margin: 0 0 0.75rem;
-  padding: 0.15rem 0.6rem;
+  padding: 0.15rem 0.7rem;
   border-radius: 0.3rem;
   font-size: 0.8rem;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--achtergrond);
-  background-color: var(--groen);
+  color: #ffffff;
+  background-color: var(--oranje);
 }
 
-/* De kop van het artikel: groter en wit, zoals een krantenkop */
-.artikel h2 {
-  font-size: 1.9rem;
-  line-height: 1.2;
-  margin-bottom: 0.5rem;
-  color: var(--tekst);
+.artikel h1 {
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.9rem, 5vw, 2.6rem);
+  letter-spacing: -0.01em;
 }
 
 .ondertitel {
-  font-size: 1.15rem;
-  margin: 0 0 0.5rem;
+  margin: 0 0 0.75rem;
+  font-size: 1.2rem;
   color: var(--tekst-zacht);
 }
 
 /* "Door Fedde van Dam", met een lijntje eronder */
 .byline {
-  font-size: 0.9rem;
-  margin: 0 0 1.5rem;
+  margin: 0 0 1.75rem;
   padding-bottom: 1rem;
   border-bottom: 1px solid var(--rand);
+  font-size: 0.9rem;
   color: var(--tekst-zacht);
+}
+
+.artikel-tekst {
+  font-size: 1.08rem;
+  line-height: 1.75;
 }
 
 /* De eerste alinea iets groter, met een grote groene beginletter */
 .lead {
-  font-size: 1.1rem;
+  font-size: 1.15rem;
 }
 
 .lead::first-letter {
   float: left;
-  font-size: 3.4rem;
-  line-height: 0.9;
-  font-weight: 700;
-  margin: 0.2rem 0.5rem 0 0;
+  margin: 0.25rem 0.55rem 0 0;
+  font-size: 3.6rem;
+  font-weight: 800;
+  line-height: 0.85;
   color: var(--groen);
 }
 
-/* Tussenkopjes in het artikel */
-.artikel h3 {
-  font-size: 1.15rem;
-  margin: 1.75rem 0 0.25rem;
-  color: var(--groen);
+.artikel h2 {
+  margin: 2rem 0 0.4rem;
+  font-size: 1.3rem;
+  color: var(--blauw);
 }
 
 /* Het grote citaat midden in het artikel */
 .citaat {
-  margin: 2rem 0;
-  padding: 0.5rem 0 0.5rem 1.25rem;
-  border-left: 4px solid var(--groen);
+  margin: 2.25rem 0;
+  padding: 1rem 1.25rem;
+  border-left: 5px solid var(--oranje);
+  border-radius: 0 0.75rem 0.75rem 0;
   font-size: 1.3rem;
   font-style: italic;
-  line-height: 1.4;
+  line-height: 1.45;
+  color: var(--kop);
+  background-color: var(--oranje-zacht);
 }
 
 .citaat p {
@@ -158,34 +680,299 @@ main > * + * {
   margin-bottom: 0.4rem;
 }
 
-a {
-  color: var(--groen);
+/* Het blok onderaan het artikel dat naar de game verwijst */
+.artikel-actie {
+  margin-top: 2.5rem;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  text-align: center;
+  background-color: var(--groen-zacht);
 }
 
-a:hover,
-a:focus {
-  color: var(--groen-licht);
+.artikel-actie p {
+  margin: 0 0 1rem;
+  font-weight: 600;
+  color: var(--kop);
 }
 
-footer {
-  padding-bottom: 3rem;
+/* ---------- 7. Balk onderaan ---------- */
+
+.voet {
+  margin-top: 2rem;
+  padding: 1.75rem 0;
+  color: #cbd5e1;
+  background-color: var(--voet);
 }
 
-/* Kleinere schermen (mobiel) */
-@media (max-width: 600px) {
-  header {
-    padding-top: 2.5rem;
+.voet .binnen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.voet p {
+  margin: 0;
+}
+
+.voet strong {
+  color: #facc15;
+}
+
+.voet-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.voet-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid #334155;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  color: #e2e8f0;
+}
+
+.voet-links a:hover,
+.voet-links a:focus {
+  color: #0f1b33;
+  border-color: #4ade80;
+  background-color: #4ade80;
+}
+
+.voet-links svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: currentColor;
+}
+
+/* ---------- 8. Bewegende stukjes ---------- */
+
+/* Bewegende kleurvlekken achter de bovenkant */
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero .binnen {
+  position: relative;
+  z-index: 1; /* de tekst ligt boven de kleurvlekken */
+}
+
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 28rem;
+  height: 28rem;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.22;
+  animation: drijven 14s ease-in-out infinite alternate;
+}
+
+.hero::before {
+  top: -10rem;
+  left: -6rem;
+  background-color: #22c55e;
+}
+
+.hero::after {
+  right: -8rem;
+  bottom: -12rem;
+  background-color: #3b82f6;
+  animation-delay: -7s; /* begint halverwege, zodat ze niet gelijk bewegen */
+}
+
+@keyframes drijven {
+  to {
+    transform: translate(6rem, 3rem) scale(1.15);
+  }
+}
+
+/* Het rondje met je initialen zweeft, met een draaiende gekleurde ring erom */
+.avatar-houder {
+  position: relative;
+  animation: zweven 5s ease-in-out infinite;
+}
+
+.avatar-houder::before {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  background: conic-gradient(#22c55e, #3b82f6, #f97316, #22c55e);
+  animation: draaien 6s linear infinite;
+}
+
+.avatar-houder .avatar {
+  z-index: 1;
+}
+
+@keyframes draaien {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes zweven {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Dobberende plaatjes in de projectkaartjes, elk op een ander moment */
+.kaart-plaat span {
+  display: inline-block;
+  animation: zweven 3s ease-in-out infinite;
+}
+
+.kaart:nth-child(2) .kaart-plaat span { animation-delay: -1s; }
+.kaart:nth-child(3) .kaart-plaat span { animation-delay: -2s; }
+
+/* Een wiebelend icoontje als je over een feitjes-kaartje beweegt */
+.feit-icoon {
+  display: inline-block;
+}
+
+.feit:hover .feit-icoon {
+  animation: wiebelen 0.6s ease-in-out;
+}
+
+@keyframes wiebelen {
+  25% { transform: rotate(-14deg) scale(1.15); }
+  50% { transform: rotate(10deg) scale(1.15); }
+  75% { transform: rotate(-6deg); }
+}
+
+/* Verschijnen tijdens het scrollen.
+   js/thema.js zet de klasse "js-aan" op de pagina. Alleen dan verstoppen we
+   de stukjes eerst: zonder JavaScript blijft alles gewoon zichtbaar.
+   js/beweging.js voegt "zichtbaar" toe zodra je ernaartoe scrollt. */
+@media (prefers-reduced-motion: no-preference) {
+  .js-aan .verschijn {
+    opacity: 0;
   }
 
-  h1 {
-    font-size: 1.75rem;
+  /* "backwards": tijdens het wachten (--vertraging) staat het stukje nog
+     verstopt. Na afloop gelden weer de gewone regels, zodat het optillen
+     van een kaartje bij aanwijzen gewoon blijft werken. */
+  .js-aan .verschijn.zichtbaar {
+    opacity: 1;
+    animation: opduiken 0.7s ease var(--vertraging, 0s) backwards;
   }
 
-  .artikel h2 {
-    font-size: 1.5rem;
+  @keyframes opduiken {
+    from {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
   }
 
-  .citaat {
-    font-size: 1.15rem;
+  /* Het streepje onder een kopje groeit erbij */
+  .js-aan .onderdeel-kop.verschijn::after {
+    width: 0;
+    transition: width 0.8s ease 0.3s;
+  }
+
+  .js-aan .onderdeel-kop.verschijn.zichtbaar::after {
+    width: 3.5rem;
+  }
+}
+
+/* ---------- 9. Telefoon ---------- */
+
+@media (max-width: 700px) {
+  /* Menubalk: logo en knop op de eerste regel, de links eronder */
+  .menubalk .binnen {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .thema-knop {
+    margin-left: auto;
+  }
+
+  .menu {
+    order: 3;
+    width: 100%;
+    margin: 0;
+    overflow-x: auto;
+  }
+
+  .menu a {
+    padding: 0.35rem 0.7rem;
+    white-space: nowrap;
+  }
+
+  /* Bovenkant: alles onder elkaar en in het midden */
+  .hero .binnen {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .labels,
+  .hero-knoppen {
+    justify-content: center;
+  }
+
+  .intro {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .voet .binnen {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .voet-links {
+    justify-content: center;
+  }
+}
+
+/* Voor wie liever geen beweging ziet (instelling van het apparaat) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .kaart,
+  .knop-link {
+    transition: none;
+  }
+
+  /* Glinsteren, twinkelen, knipperen en glimmen uit */
+  .hero h1 .naam,
+  .sterretje,
+  .cursor,
+  .badge::after,
+  .hero::before,
+  .hero::after,
+  .avatar-houder,
+  .avatar-houder::before,
+  .kaart-plaat span,
+  .feit:hover .feit-icoon {
+    animation: none;
+  }
+
+  .kaart:hover,
+  .knop-link:hover {
+    transform: none;
   }
 }

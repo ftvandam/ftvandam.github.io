@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maak je eigen game | Fedde</title>
+  <meta name="description" content="Leer stap voor stap programmeren en maak je eigen springgame, ook als je nog nooit hebt geprogrammeerd.">
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/game.css">
+  <script src="js/thema.js"></script>
+</head>
+<body class="game-pagina">
+  <header class="menubalk">
+    <nav class="binnen" aria-label="Hoofdmenu">
+      <a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="30" height="30">Fedde<span>.</span></a>
+      <ul class="menu">
+        <li><a href="index.html#over-mij">Over mij</a></li>
+        <li><a href="index.html#projecten">Projecten</a></li>
+        <li><a href="artikel.html">Artikel</a></li>
+        <li><a href="game.html" aria-current="page">Game</a></li>
+      </ul>
+      <button type="button" id="thema-knop" class="thema-knop" aria-label="Thema wisselen">&#127769;</button>
+    </nav>
+  </header>
+
+  <section class="hero game-hero" aria-labelledby="game-titel">
+    <div class="binnen">
+      <p class="badge">10 stappen &bull; voor beginners</p>
+      <h1 id="game-titel">Maak je <span class="naam">eigen game</span></h1>
+      <p class="intro">
+        Nog nooit geprogrammeerd? Geen probleem! In 10 korte stappen maak je je eigen
+        springgame, met een figuur en obstakels die je helemaal zelf ontwerpt.
+      </p>
+    </div>
+  </section>
+
+  <main class="binnen game-main">
+    <section class="hoe-werkt-het">
+      <h2>Zo werkt het</h2>
+      <ol>
+        <li>Lees de uitleg van de stap.</li>
+        <li>Pas de code in het codevak aan. Iets kapotmaken kan niet: met <strong>Begin opnieuw</strong> krijg je de originele code terug.</li>
+        <li>Druk op <strong>&#9654; Probeer het!</strong> en kijk op het speelveld wat je code doet.</li>
+        <li>Doe de opdracht en ga dan naar de volgende stap.</li>
+      </ol>
+      <p>Kom je er niet uit? Vraag het de <strong>&#129302; hulprobot</strong>. Hij kijkt mee naar je code en geeft tips.</p>
+      <p class="klein">Je werk wordt automatisch bewaard in deze browser.</p>
+    </section>
+
+    <section class="stap" aria-labelledby="stap-titel">
+      <div class="voortgang">
+        <p id="stap-teller">Stap 1 van 10</p>
+        <div class="voortgang-balk" aria-hidden="true">
+          <div id="voortgang-vulling" class="voortgang-vulling"></div>
+        </div>
+      </div>
+
+      <h2 id="stap-titel">Wat is programmeren?</h2>
+      <!-- Op een breed scherm: links de uitleg, rechts de werkplek (code + speelveld) -->
+      <div class="stap-inhoud">
+      <div class="stap-links">
+      <div id="stap-uitleg" class="stap-uitleg"></div>
+
+      <div class="opdracht">
+        <h3>Jouw opdracht</h3>
+        <div id="stap-opdracht"></div>
+      </div>
+
+      <details class="hint">
+        <summary>Hint nodig?</summary>
+        <div id="stap-hint"></div>
+      </details>
+
+      <details class="hulprobot">
+        <summary>&#129302; Vraag het de hulprobot</summary>
+        <p class="klein robot-uitleg">
+          Ik ben een simpele hulprobot, <strong>geen echte AI</strong>. Ik herken veelgemaakte
+          fouten en een aantal vragen. Alles blijft in je eigen browser.
+        </p>
+        <div id="robot-gesprek" class="robot-gesprek" aria-live="polite"></div>
+        <div class="robot-knoppen">
+          <button type="button" id="robot-kijk" class="robot-knop">Kijk naar mijn code</button>
+          <button type="button" id="robot-tip" class="robot-knop">Geef me een tip</button>
+          <button type="button" id="robot-opdracht" class="robot-knop">Ik snap de opdracht niet</button>
+        </div>
+        <div id="robot-vragen" class="robot-knoppen"></div>
+        <form id="robot-formulier" class="robot-formulier">
+          <label for="robot-vraag" class="visueel-verborgen">Typ je vraag aan de hulprobot</label>
+          <input type="text" id="robot-vraag" placeholder="Typ een vraag, bijv. wat is een variabele?" autocomplete="off" maxlength="200">
+          <button type="submit" class="knop">Vraag</button>
+        </form>
+      </details>
+
+      <div id="stap-afsluiting" class="afsluiting" hidden></div>
+      </div>
+
+      <div class="werkplek">
+        <label for="code" class="code-label">Jouw code</label>
+        <textarea id="code" class="code" spellcheck="false" autocapitalize="off" autocomplete="off" rows="12"></textarea>
+
+        <div class="knoppen">
+          <button type="button" id="knop-probeer" class="knop">&#9654; Probeer het!</button>
+          <button type="button" id="knop-opnieuw" class="knop knop-tweede">Begin opnieuw</button>
+        </div>
+        <p class="klein tip">Tip: met <kbd>Ctrl</kbd> + <kbd>Enter</kbd> voer je je code ook uit.</p>
+
+        <p id="melding" class="melding" role="status" aria-live="polite"></p>
+
+        <canvas id="speelveld" class="speelveld" width="600" height="200" tabindex="0"
+                aria-label="Speelveld waarop je code wordt getekend"></canvas>
+        <p id="coordinaten" class="klein coordinaten" hidden>Beweeg over het speelveld om x en y te zien.</p>
+      </div>
+      </div>
+
+      <nav class="stap-navigatie" aria-label="Stappen">
+        <button type="button" id="knop-vorige" class="knop knop-tweede">&larr; Vorige stap</button>
+        <button type="button" id="knop-volgende" class="knop">Volgende stap &rarr;</button>
+      </nav>
+    </section>
+
+    <noscript>
+      <p>Voor deze game is JavaScript nodig. Zet JavaScript aan in je browser om mee te doen.</p>
+    </noscript>
+  </main>
+
+  <footer class="voet">
+    <div class="binnen">
+      <p>Deze website is gemaakt door <strong>Fedde van Dam</strong></p>
+      <ul class="voet-links">
+        <li><a href="index.html">&larr; Startpagina</a></li>
+        <li><a href="artikel.html">Artikel</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="js/game.js"></script>
+  <script src="js/hulprobot.js"></script>
+</body>
+</html>

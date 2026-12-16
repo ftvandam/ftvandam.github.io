@@ -1,0 +1,485 @@
+/* Opmaak voor de programmeer-game (game.html).
+   De kleuren komen uit css/style.css (de variabelen zoals --groen). */
+
+/* ---------- Pagina en kaarten ---------- */
+
+.game-hero .binnen {
+  display: block;
+}
+
+.game-main {
+  padding-top: clamp(1.5rem, 4vw, 2.5rem);
+  padding-bottom: 1rem;
+}
+
+/* "Zo werkt het" en het stap-blok zijn witte (of donkere) kaarten */
+.hoe-werkt-het,
+.stap {
+  padding: clamp(1.1rem, 3vw, 2rem);
+  border: 1px solid var(--rand);
+  border-radius: 1rem;
+  background-color: var(--blok);
+  box-shadow: var(--schaduw);
+}
+
+.hoe-werkt-het {
+  margin-bottom: 1.5rem;
+  border-top: 4px solid var(--blauw);
+}
+
+.hoe-werkt-het h2,
+.stap h2 {
+  margin-top: 0;
+}
+
+.stap {
+  border-top: 4px solid var(--groen);
+}
+
+#stap-titel {
+  font-size: clamp(1.5rem, 3.5vw, 2rem);
+}
+
+/* ---------- Indeling ---------- */
+
+/* Smal scherm (telefoon): alles onder elkaar, in deze volgorde.
+   display: contents laat de linkerkolom "verdwijnen", zodat we de stukjes
+   los van elkaar een volgorde (order) kunnen geven. */
+.stap-inhoud {
+  display: flex;
+  flex-direction: column;
+}
+
+.stap-links {
+  display: contents;
+}
+
+.stap-uitleg { order: 1; }
+.werkplek    { order: 2; }
+.hulprobot   { order: 3; }
+.opdracht    { order: 4; }
+.hint        { order: 5; }
+.afsluiting  { order: 6; }
+
+/* Breed scherm: links de uitleg, rechts de werkplek met code en speelveld */
+@media (min-width: 1000px) {
+  .stap-inhoud {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .stap-links {
+    display: block;
+  }
+
+  .werkplek .code-label {
+    margin-top: 0;
+  }
+
+  .stap-links .hulprobot {
+    margin-top: 1.5rem;
+  }
+
+  .hoe-werkt-het ol {
+    columns: 2;
+    column-gap: 2.5rem;
+  }
+}
+
+/* Is het scherm ook hoog genoeg? Dan blijft de werkplek in beeld als je scrolt */
+@media (min-width: 1000px) and (min-height: 820px) {
+  .werkplek {
+    position: sticky;
+    top: 5rem;
+  }
+}
+
+.klein {
+  font-size: 0.9rem;
+  color: var(--tekst-zacht);
+}
+
+.hoe-werkt-het ol {
+  padding-left: 1.25rem;
+}
+
+/* ---------- Voortgang ---------- */
+
+.voortgang p {
+  margin: 0 0 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--tekst-zacht);
+}
+
+.voortgang-balk {
+  height: 0.5rem;
+  border-radius: 1rem;
+  background-color: var(--rand);
+  overflow: hidden;
+  margin-bottom: 1.25rem;
+}
+
+.voortgang-vulling {
+  height: 100%;
+  width: 10%;
+  background-color: var(--groen);
+  transition: width 0.3s ease;
+}
+
+/* ---------- Uitleg ---------- */
+
+.stap-uitleg code,
+.opdracht code,
+.hint code,
+.afsluiting code {
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.3rem;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.95em;
+  background-color: var(--code-inline-achtergrond);
+  color: var(--code-inline);
+}
+
+.stap-uitleg h3 {
+  font-size: 1.05rem;
+  margin: 1.25rem 0 0.25rem;
+  color: var(--groen);
+}
+
+.stap-uitleg ul {
+  padding-left: 1.25rem;
+}
+
+.stap-uitleg li {
+  margin-bottom: 0.35rem;
+}
+
+/* ---------- Codevak ---------- */
+
+.code-label {
+  display: block;
+  margin: 1.5rem 0 0.4rem;
+  font-weight: 700;
+}
+
+.code {
+  display: block;
+  width: 100%;
+  min-height: 14rem;
+  padding: 0.9rem;
+  border: 1px solid var(--rand);
+  border-radius: 0.5rem;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #e2e8f0;
+  background-color: #0f172a;
+  resize: vertical;
+  tab-size: 2;
+}
+
+.code:focus {
+  outline: 2px solid var(--groen);
+  outline-offset: 1px;
+}
+
+/* ---------- Knoppen ---------- */
+
+.knoppen,
+.stap-navigatie {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.9rem;
+}
+
+.stap-navigatie {
+  justify-content: space-between;
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rand);
+}
+
+.knop {
+  padding: 0.6rem 1.1rem;
+  border: 2px solid var(--groen);
+  border-radius: 0.5rem;
+  font: inherit;
+  font-weight: 700;
+  color: var(--op-accent);
+  background-color: var(--groen);
+  cursor: pointer;
+}
+
+.knop:hover,
+.knop:focus-visible {
+  background-color: var(--groen-licht);
+  border-color: var(--groen-licht);
+}
+
+.knop-tweede {
+  color: var(--groen);
+  background-color: transparent;
+}
+
+.knop-tweede:hover,
+.knop-tweede:focus-visible {
+  color: var(--op-accent);
+}
+
+.knop:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.tip {
+  margin: 0.5rem 0 0;
+}
+
+kbd {
+  padding: 0.05rem 0.35rem;
+  border: 1px solid var(--rand);
+  border-radius: 0.25rem;
+  font-size: 0.85em;
+}
+
+/* ---------- Meldingen (goed of fout) ---------- */
+
+.melding {
+  min-height: 1.5rem;
+  margin: 0.75rem 0;
+  font-weight: 600;
+}
+
+.melding.goed {
+  color: var(--groen);
+}
+
+.melding.fout {
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--fout-rand);
+  border-radius: 0.4rem;
+  color: var(--fout-tekst);
+  background-color: var(--fout-achtergrond);
+}
+
+/* ---------- Speelveld ---------- */
+
+.speelveld {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rand);
+  border-radius: 0.5rem;
+  background-color: #0b100d;
+  touch-action: manipulation;
+}
+
+.speelveld:focus-visible {
+  outline: 2px solid var(--groen);
+  outline-offset: 2px;
+}
+
+.coordinaten {
+  margin: 0.4rem 0 0;
+  font-family: Consolas, "Courier New", monospace;
+}
+
+/* ---------- Opdracht en hint ---------- */
+
+.opdracht {
+  margin-top: 1.5rem;
+  padding: 1rem 1.25rem;
+  border-radius: 0.5rem;
+  background-color: var(--groen-zacht);
+}
+
+.opdracht h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.05rem;
+  color: var(--groen);
+}
+
+.opdracht p {
+  margin: 0.4rem 0 0;
+}
+
+.hint {
+  margin-top: 1rem;
+}
+
+.hint summary {
+  font-weight: 700;
+  color: var(--groen);
+  cursor: pointer;
+}
+
+.hint div {
+  margin-top: 0.5rem;
+}
+
+/* ---------- Hulprobot ---------- */
+
+.hulprobot {
+  margin: 0.5rem 0 1.25rem;
+  border: 1px solid var(--rand);
+  border-radius: 0.75rem;
+  background-color: var(--achtergrond);
+}
+
+.hulprobot summary {
+  padding: 0.8rem 1rem;
+  font-weight: 700;
+  color: var(--groen);
+  cursor: pointer;
+}
+
+.hulprobot[open] summary {
+  border-bottom: 1px solid var(--rand);
+}
+
+.robot-uitleg {
+  margin: 0.75rem 1rem 0;
+}
+
+.robot-gesprek {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-height: 20rem;
+  overflow-y: auto;
+  margin: 0.75rem 1rem;
+}
+
+.robot-bericht {
+  display: flex;
+  gap: 0.5rem;
+  align-self: flex-start;
+  max-width: 92%;
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.6rem 0.6rem 0.6rem 0.15rem;
+  background-color: var(--blok);
+}
+
+.robot-bericht ul {
+  margin: 0.3rem 0 0;
+  padding-left: 1.1rem;
+}
+
+.robot-bericht p {
+  margin: 0.3rem 0 0;
+}
+
+.robot-bericht code {
+  padding: 0.05rem 0.3rem;
+  border-radius: 0.25rem;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.9em;
+  background-color: var(--code-inline-achtergrond);
+  color: var(--code-inline);
+}
+
+/* Jouw eigen berichten staan rechts, in groen */
+.robot-bericht.jij {
+  align-self: flex-end;
+  border-radius: 0.6rem 0.6rem 0.15rem 0.6rem;
+  color: var(--op-accent);
+  background-color: var(--groen);
+  font-weight: 600;
+}
+
+.robot-naam {
+  flex-shrink: 0;
+}
+
+.robot-knoppen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 1rem 0.6rem;
+}
+
+.robot-knop {
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--groen);
+  border-radius: 1rem;
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--groen);
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.robot-knop:hover,
+.robot-knop:focus-visible {
+  color: var(--op-accent);
+  background-color: var(--groen);
+}
+
+.robot-formulier {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0.4rem 1rem 1rem;
+}
+
+.robot-formulier input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--rand);
+  border-radius: 0.5rem;
+  font: inherit;
+  color: var(--tekst);
+  background-color: var(--blok);
+}
+
+.robot-formulier input:focus {
+  outline: 2px solid var(--groen);
+  outline-offset: 1px;
+}
+
+/* Wel voorleesbaar voor schermlezers, maar niet zichtbaar */
+.visueel-verborgen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.afsluiting {
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  border: 2px solid var(--groen);
+  border-radius: 0.75rem;
+}
+
+.afsluiting h3 {
+  margin-top: 0;
+  color: var(--groen);
+}
+
+@media (max-width: 600px) {
+  /* Minder ruimte rondom, zodat het speelveld op een telefoon groter is */
+  .game-pagina main {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+
+  .stap,
+  .hoe-werkt-het {
+    padding: 1rem;
+  }
+
+  .code {
+    font-size: 0.85rem;
+  }
+
+  .stap-navigatie .knop {
+    flex: 1;
+  }
+}
