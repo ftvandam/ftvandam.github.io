@@ -304,6 +304,19 @@ a:focus {
   color: #ffffff;
   background: linear-gradient(135deg, #16a34a, #2563eb);
   box-shadow: var(--schaduw-hoog);
+  /* het rondje is stiekem een knop (geheime Matrix-verrassing) */
+  padding: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.avatar:active {
+  transform: scale(0.96);
+}
+
+.avatar:focus-visible {
+  outline: 3px solid var(--oranje);
+  outline-offset: 6px;
 }
 
 /* Het groene "online"-bolletje */
@@ -972,6 +985,79 @@ a:focus {
   }
 }
 
+/* ---------- Geheime Matrix-verrassing (js/matrix.js) ---------- */
+
+/* Zwart scherm over de hele pagina */
+.matrix {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  background-color: #000000;
+  cursor: pointer;
+  animation: matrix-aan 0.4s ease;
+}
+
+.matrix:focus {
+  outline: none;
+}
+
+.matrix canvas {
+  position: absolute;
+  inset: 0;
+}
+
+/* Het tekstblok in het midden */
+.matrix-bericht {
+  position: relative;
+  max-width: 90vw;
+  padding: 1.5rem 2rem;
+  border: 1px solid #22c55e;
+  border-radius: 1rem;
+  font-family: Consolas, "Courier New", monospace;
+  text-align: center;
+  color: #4ade80;
+  background-color: rgba(0, 0, 0, 0.8);
+  box-shadow: 0 0 40px rgba(34, 197, 94, 0.45);
+}
+
+.matrix-bericht p {
+  margin: 0;
+}
+
+.matrix-titel {
+  min-height: 1.3em;
+  font-size: clamp(1.3rem, 4vw, 2.2rem);
+  font-weight: 700;
+  text-shadow: 0 0 12px #22c55e;
+}
+
+.matrix-teller {
+  margin-top: 0.75rem !important;
+  font-size: 1rem;
+  color: #bbf7d0;
+}
+
+.matrix-hint {
+  margin-top: 0.4rem !important;
+  font-size: 0.8rem;
+  color: #86efac;
+  opacity: 0.75;
+}
+
+/* Rustig verdwijnen aan het einde */
+.matrix.weg {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+@keyframes matrix-aan {
+  from {
+    opacity: 0;
+  }
+}
+
 /* Voor wie liever geen beweging ziet (instelling van het apparaat) */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -993,8 +1079,13 @@ a:focus {
   .avatar-houder,
   .avatar-houder::before,
   .kaart-plaat span,
-  .feit:hover .feit-icoon {
+  .feit:hover .feit-icoon,
+  .matrix {
     animation: none;
+  }
+
+  .matrix.weg {
+    transition: none;
   }
 
   .kaart:hover,
